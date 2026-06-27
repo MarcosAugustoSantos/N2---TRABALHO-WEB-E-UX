@@ -661,3 +661,283 @@ footer { padding: 60px 0 40px; border-top: 1px solid var(--border); }
   .numeros-grid       { grid-template-columns: 1fr; }
   .footer-inner       { flex-direction: column; text-align: center; }
 }
+/* ─── SECTION: CALCULADORA DE ROI ───────────────────────────────
+   Adicionar ao final do style.css
+────────────────────────────────────────────────────────────── */
+
+#calculadora {
+  padding: var(--section-py) 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.calc-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 60% at 15% 50%, rgba(200,146,42,.07), transparent 65%),
+    radial-gradient(ellipse 45% 55% at 85% 50%, rgba(200,146,42,.05), transparent 65%);
+  pointer-events: none;
+}
+
+.calc-header { margin-bottom: 64px; }
+
+/* ── Layout principal ── */
+.calc-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* ── Coluna de inputs ── */
+.calc-inputs {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.calc-field { display: flex; flex-direction: column; gap: 10px; }
+
+.calc-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: var(--muted);
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.calc-label-hint {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--gold-lt);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Input de valor */
+.calc-input-wrap {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color .25s, box-shadow .25s;
+}
+.calc-input-wrap:focus-within {
+  border-color: var(--gold-dim);
+  box-shadow: 0 0 0 3px rgba(200,146,42,.08);
+}
+
+.calc-prefix {
+  padding: 0 14px;
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  color: var(--gold);
+  border-right: 1px solid var(--border);
+  height: 52px;
+  display: flex;
+  align-items: center;
+  user-select: none;
+}
+
+.calc-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0 18px;
+  color: var(--white);
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  font-weight: 300;
+  height: 52px;
+  width: 100%;
+  /* Remove setas do input number */
+  -moz-appearance: textfield;
+}
+.calc-input::-webkit-outer-spin-button,
+.calc-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+.calc-hint {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .03em;
+}
+
+/* Radio group */
+.calc-radio-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.calc-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color .2s, color .2s, background .2s;
+  user-select: none;
+}
+.calc-radio:has(input:checked) {
+  border-color: var(--gold-dim);
+  background: rgba(200,146,42,.08);
+  color: var(--gold-lt);
+}
+.calc-radio input { accent-color: var(--gold); width: 14px; height: 14px; }
+
+/* Slider */
+.calc-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--gold) 0%,
+    var(--gold) var(--slider-pct, 67%),
+    rgba(200,146,42,.2) var(--slider-pct, 67%),
+    rgba(200,146,42,.2) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+.calc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid var(--bg-card);
+  box-shadow: 0 0 0 1px var(--gold-dim);
+  cursor: pointer;
+  transition: transform .15s;
+}
+.calc-slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
+.calc-slider::-moz-range-thumb {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid var(--bg-card);
+  cursor: pointer;
+}
+
+.calc-slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* ── Coluna de resultados ── */
+.calc-results {
+  background: var(--bg-card);
+  border: 1px solid rgba(200,146,42,.3);
+  border-radius: 20px;
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.calc-results::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.calc-result-header { display: flex; align-items: center; justify-content: space-between; }
+
+.calc-result-main { text-align: center; padding: 24px 0; border-bottom: 1px solid var(--border); }
+.calc-result-label { font-size: 12px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
+.calc-result-val {
+  font-family: var(--font-head);
+  font-size: clamp(2.8rem, 5vw, 3.8rem);
+  font-weight: 300;
+  color: var(--gold-lt);
+  line-height: 1;
+  transition: opacity .2s;
+}
+
+.calc-result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.calc-result-item {
+  background: rgba(255,255,255,.02);
+  padding: 20px;
+  transition: background .2s;
+}
+.calc-result-item:hover { background: rgba(200,146,42,.04); }
+.calc-result-item-label { font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+.calc-result-item-val {
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: var(--white);
+  transition: opacity .2s;
+}
+
+/* Barra de progresso */
+.calc-bar-wrap { display: flex; flex-direction: column; gap: 6px; }
+.calc-bar-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.calc-bar-track {
+  height: 8px;
+  background: rgba(200,146,42,.12);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.calc-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-lt));
+  border-radius: 4px;
+  transition: width .5s cubic-bezier(.4,0,.2,1);
+}
+
+.calc-disclaimer {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+.calc-cta { width: 100%; justify-content: center; }
+
+/* ── Responsivo ── */
+@media (max-width: 1024px) {
+  .calc-wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .calc-inputs,
+  .calc-results { padding: 32px 24px; }
+  .calc-result-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .calc-result-grid { grid-template-columns: 1fr; }
+}
